@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Отчёт по ПР № 1 — Тараканов М. А.</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Отчёт по практической работе № 1</h1>
+    <p><strong>Дисциплина:</strong> ДУП 01 Сопровождение информационных систем</p>
+    <p><strong>Тема:</strong> Статические и динамические страницы на GitHub Pages</p>
+    <p><strong>Выполнил:</strong> Тараканов Максим Алексеевич, группа СИТ-113/26</p>
+    <nav aria-label="Навигация по проекту">
+      <a href="../index.html">Статическая страница</a> |
+      <a href="../dynamic.html">Динамическая страница</a> |
+      <a href="pr1.html">Отчёт по ПР № 1</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Раздел 1: Ссылки -->
+    <section>
+      <h2>1. Ссылки на материалы работы</h2>
+      <ul>
+        <li><a href="https://github.com" target="_blank">Репозиторий на GitHub</a></li>
+        <li><a href="../index.html">Статическая страница (index.html)</a></li>
+        <li><a href="../dynamic.html">Динамическая страница (dynamic.html)</a></li>
+        <li><a href="../data/workstation.json">Файл данных (data/workstation.json)</a></li>
+        <li><a href="https://github.com" target="_blank">Issue #1 с чек-листом</a></li>
+      </ul>
+    </section>
+
+    <!-- Раздел 2: Скриншоты -->
+    <section>
+      <h2>2. Скриншоты выполнения работы</h2>
+      
+      <h3>2.1. Заполненный файл README.md</h3>
+      <p><img src="img/readme.png" alt="Скриншот заполненного файла README.md с тремя таблицами" width="750"></p>
+
+      <h3>2.2. Страница до подключения style.css</h3>
+      <p><img src="img/before-css.png" alt="Внешний вид HTML-страницы без таблицы стилей CSS" width="750"></p>
+
+      <h3>2.3. Страница после подключения style.css</h3>
+      <p><img src="img/after-css.png" alt="Внешний вид HTML-страницы после подключения style.css" width="750"></p>
+    </section>
+
+    <!-- Раздел 3: Проверка по протоколу file:// -->
+    <section>
+      <h2>3. Проверка работы динамической страницы по протоколу file://</h2>
+      <p><strong>Текст ошибки в вкладке Console (DevTools):</strong></p>
+      <pre><code>Access to fetch at 'file:///C:/Users/User/Desktop/text-sita-tarakanov/data/workstation.json' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: http, data, isolated-app, chrome-extension, chrome, https, chrome-untrusted.</code></pre>
+      <p><strong>Объяснение причины:</strong> При открытии файла двойным щелчком с диска браузер использует локальный протокол <code>file://</code>, у которого сетевой источник (origin) равен <code>null</code>. Политика безопасности браузера (CORS) запрещает JavaScript-функции <code>fetch()</code> считывать соседние файлы с жёсткого диска, чтобы локальные HTML-файлы не могли украсть личные данные пользователя. На GitHub Pages сайт открывается по защищённому сетевому протоколу <code>https://</code>, поэтому запрос к JSON проходит без ошибок.</p>
+    </section>
+
+    <!-- Раздел 4: Сравнение в DevTools -->
+    <section>
+      <h2>4. Сравнение статической и динамической страниц в DevTools</h2>
+      <table>
+        <caption>Сравнение характеристик загрузки index.html и dynamic.html</caption>
+        <thead>
+          <tr>
+            <th scope="col">Критерий сравнения</th>
+            <th scope="col">Статическая страница (index.html)</th>
+            <th scope="col">Динамическая страница (dynamic.html)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Текст таблиц в исходном коде (Ctrl+U)</td>
+            <td>Присутствует полностью внутри HTML-тегов</td>
+            <td>Отсутствует (видны только пустые теги таблиц и скрипт)</td>
+          </tr>
+          <tr>
+            <td>Количество запросов (вкладка Network)</td>
+            <td>2 запроса (документ и style.css)</td>
+            <td>3 запроса (документ, style.css и workstation.json)</td>
+          </tr>
+          <tr>
+            <td>Общий объём переданных данных</td>
+            <td>~3.1 кБ</td>
+            <td>~4.5 кБ</td>
+          </tr>
+          <tr>
+            <td>Время загрузки (Finish / Load)</td>
+            <td>~95 мс</td>
+            <td>~140 мс</td>
+          </tr>
+          <tr>
+            <td>Способ получения данных</td>
+            <td>Встроены в разметку при создании файла</td>
+            <td>Отдельный асинхронный запрос типа <code>fetch</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Вывод:</strong> Исходный код (Ctrl+U) у страниц отличается, так как он показывает только исходный текст HTML-файла, полученного с сервера (в динамической версии там нет данных). При этом во вкладке Elements дерево DOM у обеих страниц выглядит одинаково, потому что после загрузки страницы JavaScript считывает файл <code>workstation.json</code> и достраивает недостающие строки таблиц прямо в оперативной памяти браузера.</p>
+    </section>
+
+    <!-- Раздел 5: Роли HTML, CSS и JSON -->
+    <section>
+      <h2>5. Разделение ролей HTML, CSS и данных</h2>
+      <ol>
+        <li><strong>Изменение только <code>data/workstation.json</code>:</strong> На странице добавилось 7-е устройство («Наушники»), при этом внешний вид, шрифты и разметка таблиц не изменились.</li>
+        <li><strong>Изменение только <code>style.css</code>:</strong> Изменилось визуальное оформление (цвета, границы, отступы), но текстовое содержимое и структура блоков остались прежними.</li>
+        <li><strong>Изменение только <code>dynamic.html</code>:</strong> Изменилась структура страницы (добавлены навигация и подписи), при этом исходные данные в JSON и таблица стилей не затрагивались.</li>
+      </ol>
+      <p><strong>Вывод:</strong> Разделение проекта на три независимых слоя (данные в JSON, структура в HTML, оформление в CSS) упрощает сопровождение сайта: контент можно обновлять без риска сломать вёрстку, а дизайн менять сразу для всех страниц через один файл стилей.</p>
+    </section>
+
+    <!-- Раздел 6: Аудит Lighthouse -->
+    <section>
+      <h2>6. Результаты аудита доступности Lighthouse (Accessibility)</h2>
+      <ul>
+        <li><strong>index.html:</strong> до исправлений — <em>86 баллов</em>, после исправлений — <em>100 баллов</em>.</li>
+        <li><strong>dynamic.html:</strong> до исправлений — <em>86 баллов</em>, после исправлений — <em>100 баллов</em>.</li>
+      </ul>
+      <p><strong>Исправленные замечания аудита:</strong></p>
+      <ul>
+        <li>Добавлен атрибут языка документа <code>lang="ru"</code> в корневой тег <code>&lt;html&gt;</code>.</li>
+        <li>Добавлен мета-тег <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> для корректного масштабирования на разных экранах.</li>
+        <li>Добавлены семантические теги (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>), подписи таблиц <code>&lt;caption&gt;</code> и атрибуты <code>scope="col"</code> для заголовков столбцов.</li>
+      </ul>
+    </section>
+
+    <!-- Раздел 7: Контрольные вопросы -->
+    <section>
+      <h2>7. Ответы на контрольные вопросы</h2>
+      <ol>
+        <li>
+          <strong>В чём главное отличие статической веб-страницы от динамической?</strong><br>
+          На статической странице весь контент жёстко прописан в самом HTML-файле и отображается всем пользователям в неизменном виде до ручного редактирования кода. На динамической странице данные хранятся отдельно (например, в JSON-файле или базе данных) и подгружаются скриптом (JavaScript) уже во время открытия страницы в браузере.
+        </li>
+        <li>
+          <strong>Для чего используется формат JSON при разработке веб-приложений?</strong><br>
+          JSON (JavaScript Object Notation) — это компактный текстовый формат обмена данными в виде пар «ключ — значение» и списков. Он позволяет хранить структурированную информацию отдельно от HTML-разметки и легко передавать её между сервером и клиентским JavaScript-кодом.
+        </li>
+        <li>
+          <strong>Почему браузер блокирует запрос <code>fetch()</code> при открытии HTML-файла напрямую с жёсткого диска (протокол <code>file://</code>)?</strong><br>
+          Из-за встроенной политики безопасности (CORS — Cross-Origin Resource Sharing). При локальном открытии файл не имеет доменного имени (<code>origin 'null'</code>), и браузер запрещает скриптам читать другие локальные файлы на компьютере пользователя, чтобы защитить систему от вредоносных страниц. При работе через веб-сервер (протоколы <code>http://</code> или <code>https://</code>) запрос выполняется в рамках одного домена и разрешается.
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <hr>
+    <p><a href="../index.html">Вернуться на главную страницу</a></p>
+  </footer>
+
+</body>
+</html>
