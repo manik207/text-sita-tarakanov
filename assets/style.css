@@ -60,3 +60,32 @@ nav a[aria-current="page"] { background-color: var(--accent); color: #ffffff; bo
     grid-template-areas: "head" "nav" "main" "side" "foot";
   }
 }
+h2 + p { font-size: 1.1rem; }
+a { color: var(--link); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+a[href^="http"]::after { content: " ↗"; font-size: 0.85em; }
+
+blockquote { margin: 1.5rem 0; padding: 0.9rem 1.2rem; border-left: 4px solid var(--accent); background-color: var(--surface); border-radius: 0 6px 6px 0; }
+code, pre, kbd { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+code { background-color: var(--surface); padding: 0.15rem 0.35rem; border-radius: 4px; font-size: 0.92em; }
+pre { background-color: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+kbd { background-color: var(--surface); border: 1px solid var(--border); border-bottom-width: 3px; border-radius: 4px; padding: 0.1rem 0.45rem; font-size: 0.88em; }
+mark { background-color: #fef08a; color: #222222; padding: 0.1rem 0.3rem; border-radius: 3px; }
+abbr[title] { text-decoration: underline dotted; cursor: help; }
+
+figure { margin: 1.5rem 0; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; background-color: var(--surface); }
+figure img { max-width: 100%; height: auto; display: block; }
+figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); }
+
+dt { font-weight: 700; margin-top: 1rem; }
+dd { margin-left: 1.5rem; margin-bottom: 0.5rem; }
+:target { background-color: #fde68a; color: #222222; outline: 2px solid var(--accent); padding: 0.25rem 0.4rem; border-radius: 4px; }
+
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+table { width: 100%; border-collapse: collapse; }
+caption { caption-side: top; text-align: left; font-weight: 700; margin-bottom: 0.5rem; }
+th, td { border: 1px solid var(--border); padding: 0.65rem 0.85rem; text-align: left; }
+thead, tbody tr:nth-child(even), tfoot { background-color: var(--surface); }
+tfoot { font-weight: 700; }
+
